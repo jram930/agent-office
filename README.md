@@ -5,6 +5,8 @@ Codex, Grok Build (formerly Cursor) and Grok Bot. A working agent sits at a desk
 and a new one arrives by elevator. It is a Mac app that reads files on this Mac and sends nothing over the
 network.
 
+<img width="1506" height="1006" alt="image" src="https://github.com/user-attachments/assets/e90901f4-5afd-4a55-a052-b221cd8e11fa" />
+
 ## Run
 
 ```sh
