@@ -1,0 +1,5 @@
+node_modules
+dist
+build/*.iconset
+build/*-1024.png
+.DS_Store

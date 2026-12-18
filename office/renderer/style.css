@@ -1,0 +1,87 @@
+@font-face { font-family: 'VT'; src: url('../../node_modules/@fontsource/vt323/files/vt323-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Pixelify'; font-weight: 600; src: url('../../node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Pixelify'; font-weight: 400; src: url('../../node_modules/@fontsource/pixelify-sans/files/pixelify-sans-latin-400-normal.woff2') format('woff2'); }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #15131b; color: #f4f1ea; user-select: none; }
+#screen { position: absolute; inset: 0; display: block; }
+#drag { position: absolute; top: 0; left: 0; right: 0; height: 40px; -webkit-app-region: drag; }
+
+#topbar {
+  position: absolute; top: 10px; left: 90px; right: 20px; height: 36px; display: flex; align-items: center; justify-content: space-between;
+  font-family: 'Pixelify', monospace; pointer-events: none;
+}
+.brand { font-weight: 600; font-size: 24px; letter-spacing: 0.08em; color: #f4f1ea; text-shadow: 2px 2px 0 #2a2232; }
+.brand .floor { font-weight: 400; font-size: 18px; color: #a9a3b8; margin-left: 10px; letter-spacing: 0.06em; }
+.counts { display: flex; gap: 22px; align-items: center; font-size: 20px; color: #cfc9da; }
+.cnt b { font-weight: 600; color: #f4f1ea; margin-right: 5px; }
+.cnt i { display: inline-block; width: 11px; height: 11px; margin-right: 8px; vertical-align: 1px; box-shadow: 0 0 0 2px #2a2232; }
+.cnt.work i { background: #5fd38a; }
+.cnt.wait i { background: #ffd84a; }
+.cnt.idle i { background: #9ab8e8; }
+.cnt.wait { pointer-events: auto; cursor: pointer; -webkit-app-region: no-drag; }
+.cnt.wait.hot b { color: #ffd84a; }
+.clock { font-family: 'VT', monospace; font-size: 30px; color: #f4f1ea; border-left: 2px solid #3b3346; padding-left: 16px; }
+
+#dialog {
+  position: absolute; padding: 12px 20px;
+  background: linear-gradient(180deg, rgba(98, 104, 124, 0.97), rgba(70, 75, 92, 0.97));
+  border: 4px solid #dfe2ea; border-radius: 8px;
+  box-shadow: inset 0 0 0 4px #3a3e4c, 0 6px 0 rgba(0, 0, 0, 0.35);
+  font-family: 'VT', monospace; color: #fff; text-shadow: 2px 2px 0 #2a2232;
+  overflow: hidden;
+}
+#dlg-head { display: flex; align-items: baseline; gap: 16px; font-size: 30px; line-height: 1; margin-bottom: 8px; white-space: nowrap; }
+#dlg-head .nm { font-family: 'Pixelify', monospace; font-weight: 600; font-size: 28px; letter-spacing: 0.02em; }
+#dlg-head .src { color: #d7d9e2; font-size: 26px; }
+#dlg-head .st { font-size: 24px; padding: 2px 10px 3px; border-radius: 3px; text-shadow: none; color: #1d1a24; background: #cfd3dc; }
+#dlg-head .st-working { background: #5fd38a; }
+#dlg-head .st-waiting { background: #ffd84a; }
+#dlg-head .st-idle { background: #9ab8e8; }
+#dlg-head .st-error { background: #ff6b5e; }
+#dlg-head .ago { color: #c3c6d2; font-size: 24px; }
+#dlg-body { font-size: 30px; line-height: 1.05; white-space: pre-wrap; max-height: 64px; overflow: hidden; }
+#dlg-hint { position: absolute; right: 20px; top: 15px; font-size: 22px; color: #e9e4ff; opacity: 0.85; }
+#dlg-hint:not(:empty)::before { content: '▶ '; color: #ffd84a; }
+
+/* The card a click on a person opens, over the office. */
+#card {
+  position: absolute; display: flex; flex-direction: column; gap: 10px; padding: 14px 18px 16px;
+  background: linear-gradient(180deg, rgba(98, 104, 124, 0.98), rgba(70, 75, 92, 0.98));
+  border: 4px solid #dfe2ea; border-radius: 8px;
+  box-shadow: inset 0 0 0 4px #3a3e4c, 0 6px 0 rgba(0, 0, 0, 0.35);
+  font-family: 'VT', monospace; color: #fff; text-shadow: 2px 2px 0 #2a2232;
+  overflow: hidden; user-select: text;
+}
+#card[hidden] { display: none; }
+#card-head { display: flex; align-items: center; gap: 14px; }
+#card-badge { width: 52px; height: 52px; flex: none; image-rendering: pixelated; }
+#card-head .who { min-width: 0; }
+#card-name { font-family: 'Pixelify', monospace; font-weight: 600; font-size: 30px; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#card-sub { display: flex; align-items: baseline; gap: 12px; margin-top: 6px; font-size: 24px; color: #d7d9e2; white-space: nowrap; }
+#card-sub .st { font-size: 22px; padding: 1px 9px 2px; border-radius: 3px; text-shadow: none; color: #1d1a24; background: #cfd3dc; }
+#card-sub .st-working { background: #5fd38a; }
+#card-sub .st-waiting { background: #ffd84a; }
+#card-sub .st-idle { background: #9ab8e8; }
+#card-sub .st-error { background: #ff6b5e; }
+#card-close {
+  margin-left: auto; align-self: flex-start; flex: none; width: 34px; height: 34px; padding: 0;
+  font: 600 20px 'Pixelify', monospace; color: #f4f1ea; background: #3a3e4c; border: 2px solid #dfe2ea; border-radius: 4px; cursor: pointer;
+}
+#card-close:hover { background: #4b5061; }
+#card-facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 18px; margin: 0; padding-bottom: 10px; border-bottom: 2px solid rgba(223, 226, 234, 0.25); font-size: 26px; line-height: 1.05; }
+#card-facts dt { color: #c3c6d2; }
+#card-facts dd { margin: 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#card-story { flex: 1 1 auto; min-height: 0; overflow-y: auto; font-size: 26px; line-height: 1.05; }
+#card-story h4 { margin: 8px 0 3px; font: 600 17px 'Pixelify', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #ffd84a; }
+#card-story h4:first-child { margin-top: 0; }
+#card-story p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+#card-foot { display: flex; align-items: center; gap: 14px; padding-top: 4px; }
+#card-open {
+  flex: none; padding: 8px 16px 9px; font: 600 22px 'Pixelify', monospace; color: #1d1a24; background: #ffd84a;
+  border: 0; border-radius: 4px; box-shadow: 0 4px 0 #a8861a, inset 0 0 0 2px #2a2232; cursor: pointer;
+}
+#card-open:hover { background: #ffe37a; }
+#card-open:active { transform: translateY(2px); box-shadow: 0 2px 0 #a8861a, inset 0 0 0 2px #2a2232; }
+#card-open:disabled { color: #2a2a33; background: #8a8d99; box-shadow: 0 4px 0 #555865, inset 0 0 0 2px #2a2232; cursor: default; transform: none; }
+#card-note { font-size: 22px; color: #e9e4ff; }

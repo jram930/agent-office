@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:" />
+  <title>Agent Office</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="screen"></canvas>
+  <div id="drag"></div>
+  <div id="topbar">
+    <div class="brand">AGENT OFFICE <span class="floor">42F · MIDTOWN</span></div>
+    <div class="counts">
+      <span class="cnt work"><i></i><b id="n-work">0</b> at work</span>
+      <span class="cnt wait" id="c-wait"><i></i><b id="n-wait">0</b> need you</span>
+      <span class="cnt idle"><i></i><b id="n-idle">0</b> on a break</span>
+      <span class="clock" id="clock">--:--</span>
+    </div>
+  </div>
+  <div id="dialog">
+    <div id="dlg-head"></div>
+    <div id="dlg-body"></div>
+    <div id="dlg-hint"></div>
+  </div>
+  <div id="card" hidden>
+    <div id="card-head">
+      <canvas id="card-badge" width="13" height="13"></canvas>
+      <div class="who"><div id="card-name"></div><div id="card-sub"></div></div>
+      <button id="card-close" title="Close (Esc)">✕</button>
+    </div>
+    <dl id="card-facts"></dl>
+    <div id="card-story"></div>
+    <div id="card-foot"><button id="card-open"></button><span id="card-note"></span></div>
+  </div>
+  <script src="art.js"></script>
+  <script src="furniture.js"></script>
+  <script src="world.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
